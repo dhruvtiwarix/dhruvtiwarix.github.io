@@ -8,26 +8,28 @@ const avatarSrc = site.avatar
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label={`${site.name} — home`} data-gui-link>
-      <span class:list={['brand__seal', { 'brand__seal--photo': Boolean(avatarSrc) }]} aria-hidden="true">
+    <div class="brand">
+      <button
+        class:list={['brand__photo-button', { 'brand__seal--photo': Boolean(avatarSrc) }]}
+        type="button"
+        data-profile-open
+        aria-haspopup="dialog"
+        aria-controls="profile-popup"
+        aria-label={`Open ${site.name}'s profile card`}
+      >
         {avatarSrc ? (
-          <img
-            class="brand__avatar"
-            src={avatarSrc}
-            alt=""
-            width="38"
-            height="38"
-            decoding="async"
-          />
+          <img class="brand__avatar" src={avatarSrc} alt="" width="38" height="38" decoding="async" />
         ) : (
           site.initials
         )}
-      </span>
-      <span class="brand__text">
-        <span class="brand__name">{site.name}</span>
-        <span class="brand__sub">Portfolio · Vol. 01</span>
-      </span>
-    </a>
+      </button>
+      <a class="brand__identity" href="#top" aria-label={`${site.name} — home`} data-gui-link>
+        <span class="brand__text">
+          <span class="brand__name">{site.name}</span>
+          <span class="brand__sub">Portfolio · Vol. 01</span>
+        </span>
+      </a>
+    </div>
 
     <nav class="site-nav" id="site-nav" aria-label="Sections">
       <a href="#motivation" data-gui-link>Motivation</a>
@@ -84,3 +86,49 @@ const avatarSrc = site.avatar
     </div>
   </div>
 </header>
+
+<dialog class="profile-popup" id="profile-popup" aria-labelledby="profile-popup-name">
+  <article class="profile-popup__card">
+    <button class="profile-popup__close" type="button" data-profile-close aria-label="Close profile card">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path>
+      </svg>
+    </button>
+    {avatarSrc && (
+      <img class="profile-popup__photo" src={avatarSrc} alt={`Portrait of ${site.name}`} width="320" height="320" />
+    )}
+    <div class="profile-popup__details">
+      <h2 id="profile-popup-name">{site.name}</h2>
+      <p><span>Age</span>{site.age}</p>
+    </div>
+  </article>
+</dialog>
+
+<script>
+  const popup = document.querySelector<HTMLDialogElement>('#profile-popup');
+  const openButton = document.querySelector<HTMLButtonElement>('[data-profile-open]');
+  const closeButton = document.querySelector<HTMLButtonElement>('[data-profile-close]');
+
+  if (popup && openButton && closeButton) {
+    const closePopup = () => {
+      popup.classList.remove('is-open');
+      openButton.setAttribute('aria-expanded', 'false');
+      window.setTimeout(() => popup.close(), 180);
+    };
+
+    openButton.addEventListener('click', () => {
+      popup.showModal();
+      openButton.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => popup.classList.add('is-open'));
+    });
+
+    closeButton.addEventListener('click', closePopup);
+    popup.addEventListener('click', (event) => {
+      if (event.target === popup) closePopup();
+    });
+    popup.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closePopup();
+    });
+  }
+</script>
