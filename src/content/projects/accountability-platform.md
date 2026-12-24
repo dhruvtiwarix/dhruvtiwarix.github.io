@@ -5,7 +5,7 @@ year: "Aug — Dec 2025"
 status: "Completed"
 stack: ["MERN Stack", "System Architecture", "Database Design"]
 featured: false
-order: 3
+order: 1
 ---
 
 Built as part of **Smart India Hackathon 2025** at **IIIT Dharwad** to address transparency and automated citizen-centric governance workflows.
