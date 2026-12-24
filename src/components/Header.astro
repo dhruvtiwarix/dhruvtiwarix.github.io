@@ -1,11 +1,28 @@
 ---
 import { site } from '../data/site';
+
+const avatarSrc = site.avatar
+  ? `${import.meta.env.BASE_URL}${site.avatar.replace(/^\//, '')}`
+  : '';
 ---
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#top" aria-label={`${site.name} — home`} data-gui-link>
-      <span class="brand__seal" aria-hidden="true">{site.initials}</span>
+      <span class:list={['brand__seal', { 'brand__seal--photo': Boolean(avatarSrc) }]} aria-hidden="true">
+        {avatarSrc ? (
+          <img
+            class="brand__avatar"
+            src={avatarSrc}
+            alt=""
+            width="38"
+            height="38"
+            decoding="async"
+          />
+        ) : (
+          site.initials
+        )}
+      </span>
       <span class="brand__text">
         <span class="brand__name">{site.name}</span>
         <span class="brand__sub">Portfolio · Vol. 01</span>

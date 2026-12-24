@@ -9,6 +9,7 @@ export const site = {
   // ── Identity ────────────────────────────────────────────────
   name: 'Dhruv Tiwari',
   initials: 'DT',
+  avatar: '/dhruvprofilephoto.png',
   role: 'Computer Science Undergraduate',
   location: 'Bhopal, M.P., India',
   email: 'dhruv.tiwarix29@gmail.com',

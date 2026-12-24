@@ -221,6 +221,7 @@ p {
   place-items: center;
   width: 38px;
   height: 38px;
+  overflow: hidden;
   border-radius: 2px;
   background: var(--accent);
   color: var(--paper-2);
@@ -231,6 +232,18 @@ p {
   letter-spacing: -0.02em;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 2px 0 rgba(33, 27, 21, 0.18);
   transition: transform 0.35s var(--ease);
+}
+
+.brand__seal--photo {
+  background: var(--paper-3);
+  box-shadow: 0 0 0 1px var(--rule-strong), 0 2px 0 rgba(33, 27, 21, 0.18);
+}
+
+.brand__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
 }
 
 .brand:hover .brand__seal {
