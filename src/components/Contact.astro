@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+const { contact } = site;
+
+// Split the headline at its midpoint so the second half can be italicised.
+// Works for any number of words (e.g. "Let's build / something together.").
+const words = contact.headline.trim().split(/\s+/);
+const cut = Math.max(1, Math.ceil(words.length / 2));
+const lead = words.slice(0, cut).join(' ');
+const accent = words.slice(cut).join(' ');
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact__grid">
+    <div data-reveal>
+      <p class="eyebrow">05 — Contact</p>
+      <h2 class="contact__title" id="contact-title">
+        {lead}{accent && <em> {accent}</em>}
+      </h2>
+      <p class="contact__blurb">{contact.blurb}</p>
+
+      <div class="contact__actions">
+        <a class="btn btn--primary" href={`mailto:${site.email}`}>
+          Say hello
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4"></path>
+          </svg>
+        </a>
+        <a class="contact__mail" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+
+    <ul class="contact__links" aria-label="Elsewhere" data-reveal>
+      {
+        contact.links.map((link) => (
+          <li>
+            <a href={link.url} target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}>
+              <span class="contact__link-label">{link.label}</span>
+              <span class="contact__link-value">{link.value} ↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

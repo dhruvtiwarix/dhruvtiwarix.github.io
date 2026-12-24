@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+
+const entries = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
+const chapters = await Promise.all(
+  entries.map(async (entry, index) => ({
+    entry,
+    Content: (await render(entry)).Content,
+    isNow: index === entries.length - 1,
+  })),
+);
+---
+
+<section class="section" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <div>
+        <p class="eyebrow">02 — Journey</p>
+        <h2 class="section__title" id="journey-title">The road <em>so far.</em></h2>
+      </div>
+      <p class="section__lede">
+        A few chapters that turned a curious kid into an engineer. Each one is a note to my future
+        self — open any chapter to read the longer version.
+      </p>
+    </header>
+
+    <ol class="timeline">
+      {
+        chapters.map(({ entry, Content, isNow }) => (
+          <li class:list={['chapter', { 'chapter--now': isNow }]} data-reveal>
+            <span class="chapter__period">{entry.data.period}</span>
+
+            <span class="chapter__rail" aria-hidden="true">
+              <span class="chapter__dot" />
+            </span>
+
+            <div class="chapter__content">
+              <span class="chapter__context">{entry.data.context}</span>
+              <h3 class="chapter__title">{entry.data.title}</h3>
+              <p class="chapter__summary">{entry.data.summary}</p>
+
+              {entry.data.tags.length > 0 && (
+                <div class="chapter__tags" aria-label="Tags">
+                  {entry.data.tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              )}
+
+              <details class="chapter__details">
+                <summary>Read the full note</summary>
+                <div class="chapter__body">
+                  <Content />
+                </div>
+              </details>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

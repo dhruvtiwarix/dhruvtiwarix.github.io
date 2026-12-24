@@ -1,0 +1,49 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="terminal-view" id="terminal" aria-label="Interactive terminal">
+  <div class="terminal-shell">
+    <div class="terminal-window" id="terminal-window">
+      <div class="terminal-bar">
+        <div class="terminal-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="terminal-bar__title">{site.initials.toLowerCase()}@portfolio — zsh — 96×28</div>
+        <div class="terminal-bar__meta" aria-hidden="true">interactive · v1.0</div>
+      </div>
+
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-label="Terminal output"></div>
+
+        <form class="terminal-inputline" id="terminal-form" autocomplete="off" novalidate>
+          <label class="mono" for="terminal-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Terminal command</label>
+          <span class="terminal-prompt" id="terminal-prompt" aria-hidden="true"></span>
+          <input
+            class="terminal-input"
+            id="terminal-input"
+            name="command"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="send"
+            aria-describedby="terminal-hint"
+          />
+        </form>
+      </div>
+    </div>
+
+    <p class="terminal-foot" id="terminal-hint">
+      <span>Try <kbd>help</kbd></span>
+      <span class="foot-dot" aria-hidden="true">·</span>
+      <kbd>↑</kbd><kbd>↓</kbd> <span>history</span>
+      <span class="foot-dot" aria-hidden="true">·</span>
+      <kbd>Tab</kbd> <span>complete</span>
+      <span class="foot-dot" aria-hidden="true">·</span>
+      <button class="terminal-foot__gui" type="button" data-mode-set="gui">← Back to GUI</button>
+    </p>
+  </div>
+</section>

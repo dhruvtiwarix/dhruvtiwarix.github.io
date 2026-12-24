@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Motivation from '../components/Motivation.astro';
+import Journey from '../components/Journey.astro';
+import Projects from '../components/Projects.astro';
+import Toolbox from '../components/Toolbox.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Terminal from '../components/Terminal.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const journeyEntries = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
+const projectEntries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// One payload powers the CLI; the GUI renders the same sources at build time.
+const payload = {
+  site,
+  journey: journeyEntries.map((entry) => ({
+    id: entry.id,
+    file: `${entry.id}.md`,
+    ...entry.data,
+    body: entry.body ?? '',
+  })),
+  projects: projectEntries.map((entry) => ({
+    id: entry.id,
+    file: `${entry.id}.md`,
+    ...entry.data,
+    body: entry.body ?? '',
+  })),
+};
+
+const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<Base>
+  <main id="main" class="gui-main">
+    <Hero />
+    <Motivation />
+    <Journey />
+    <Projects />
+    <Toolbox />
+    <Contact />
+  </main>
+
+  <Footer />
+  <Terminal />
+
+  <script type="application/json" id="site-data" set:html={json}></script>
+</Base>

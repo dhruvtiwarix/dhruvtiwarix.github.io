@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import '../styles/sections.css';
+import '../styles/terminal.css';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = `${site.name} — ${site.role}`,
+  description = site.hero.intro,
+  image,
+} = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const ogImageUrl = image && Astro.site ? new URL(image, Astro.site) : image;
+---
+
+<!doctype html>
+<html lang="en" data-mode="gui">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#f3ecdf" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <meta property="og:type" content="website" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <script is:inline>
+      // Set the view mode before first paint so there is no flash.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var mode = 'gui';
+        var hash = location.hash;
+        if (hash === '#terminal' || hash === '#cli') {
+          // CLI deep link always wins.
+          mode = 'cli';
+        } else if (hash.length > 1) {
+          // Section deep link (e.g. /#journey) opens the GUI.
+          mode = 'gui';
+        } else {
+          try {
+            var saved = localStorage.getItem('view-mode');
+            if (saved === 'cli' || saved === 'gui') mode = saved;
+          } catch (e) {}
+        }
+        root.dataset.mode = mode;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-gui-link>Skip to content</a>
+    <Header />
+    <slot />
+    <script>
+      import '../scripts/reveal';
+      import '../scripts/mode';
+      import '../scripts/nav';
+      import '../scripts/terminal';
+    </script>
+  </body>
+</html>

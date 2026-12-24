@@ -1,0 +1,92 @@
+---
+import { getCollection, render } from 'astro:content';
+
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    hasBody: Boolean(entry.body?.trim()),
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <div>
+        <p class="eyebrow">03 — Projects</p>
+        <h2 class="section__title" id="projects-title">Things I've <em>built.</em></h2>
+      </div>
+      <p class="section__lede">
+        Small, finished, and built to answer a real question. Each project taught me something the
+        previous one could not.
+      </p>
+    </header>
+
+    <div class="projects-grid">
+      {
+        projects.map(({ entry: project, hasBody, Content }, i) => (
+          <article
+            class:list={['project', { 'project--featured': project.data.featured }]}
+            data-reveal
+          >
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">Project {String(i + 1).padStart(2, '0')}</span>
+                <span class="status" data-status={project.data.status}>
+                  {project.data.status}
+                </span>
+              </div>
+
+              <h3 class="project__title">{project.data.title}</h3>
+              <p class="project__summary">{project.data.summary}</p>
+
+              {project.data.stack.length > 0 && (
+                <div class="project__stack" aria-label="Stack">
+                  {project.data.stack.map((tech) => (
+                    <span class="tag">{tech}</span>
+                  ))}
+                </div>
+              )}
+
+              {hasBody && (
+                <details class="chapter__details project__details">
+                  <summary>Read the full note</summary>
+                  <div class="chapter__body">
+                    <Content />
+                  </div>
+                </details>
+              )}
+
+              <div class="project__foot">
+                <span class="project__year">{project.data.year}</span>
+                <span class="project__foot-spacer" />
+                {project.data.repo && (
+                  <a
+                    class="project__link"
+                    href={project.data.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View code <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {project.data.live && (
+                  <a
+                    class="project__link"
+                    href={project.data.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live site <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

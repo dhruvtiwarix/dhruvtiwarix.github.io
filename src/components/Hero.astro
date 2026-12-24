@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow">Portfolio · Vol. 01 · {site.role}</p>
+
+      <h1>
+        <span class="hero__line">{site.hero.headline}</span>
+        <em>{site.hero.headlineAccent}</em>
+      </h1>
+
+      <p class="hero__intro">{site.hero.intro}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#journey">
+          Read my journey
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"></path>
+          </svg>
+        </a>
+        <button class="btn btn--ghost" type="button" data-mode-set="cli">
+          <span class="btn__prompt" aria-hidden="true">&gt;_</span>
+          Open terminal
+        </button>
+        {
+          site.resume && (
+            <a class="btn btn--ghost" href={site.resume} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v8M4.5 7.2 8 10.7l3.5-3.5M3 13.5h10" />
+              </svg>
+              Download CV
+            </a>
+          )
+        }
+      </div>
+
+      <p class="hero__status">
+        <span><span class="dot" aria-hidden="true"></span>{site.availability}</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>{site.location}</span>
+      </p>
+    </div>
+
+    <aside class="now-card" aria-label="What I am doing currently" data-reveal>
+      <div class="now-card__head">
+        <span class="now-card__title">Currently</span>
+        <span class="now-card__no">Card No. 001</span>
+      </div>
+
+      {
+        site.currently.map((row) => (
+          <div class="now-card__row">
+            <span class="now-card__label">{row.label}</span>
+            <span class="now-card__value">{row.value}</span>
+          </div>
+        ))
+      }
+
+      <p class="now-card__foot">{site.availability}</p>
+    </aside>
+  </div>
+</section>

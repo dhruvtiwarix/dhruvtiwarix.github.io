@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+const { motivation } = site;
+---
+
+<section class="section" id="motivation" aria-labelledby="motivation-title">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <div>
+        <p class="eyebrow">01 — Motivation</p>
+        <h2 class="section__title" id="motivation-title">Why I became <em>an engineer.</em></h2>
+      </div>
+      <p class="section__lede">
+        Before the projects and the tooling, there was a reason. Here is the honest version — where
+        the curiosity came from and why it turned into a career I am actively building.
+      </p>
+    </header>
+
+    <figure class="pullquote" data-reveal>
+      <blockquote>{motivation.quote}</blockquote>
+      <figcaption>{motivation.quoteNote}</figcaption>
+    </figure>
+
+    <div class="motivation__grid">
+      <div class="story" data-reveal>
+        {motivation.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <ul class="principles" aria-label="Principles I build by" data-reveal>
+        {
+          motivation.principles.map((principle, i) => (
+            <li>
+              <span class="principles__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section" id="toolbox" aria-labelledby="toolbox-title">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <div>
+        <p class="eyebrow">04 — Toolbox</p>
+        <h2 class="section__title" id="toolbox-title">What I build <em>with.</em></h2>
+      </div>
+      <p class="section__lede">
+        Tools are not the point, but they are how the point gets made. A snapshot of what I reach for
+        today and what I am deliberately learning next.
+      </p>
+    </header>
+
+    <div class="toolbox__grid">
+      {
+        site.toolbox.map((group) => (
+          <div class="toolbox__col" data-reveal>
+            <div class="toolbox__head">
+              <h3>{group.group}</h3>
+              <span class="toolbox__count">{String(group.items.length).padStart(2, '0')}</span>
+            </div>
+            <ul class="toolbox__list">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
