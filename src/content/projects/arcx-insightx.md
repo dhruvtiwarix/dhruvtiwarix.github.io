@@ -1,17 +1,19 @@
 ---
 title: "ARCX InsightX"
-summary: "An AI-powered, no-code analytics platform that lets analysts upload raw datasets and get automated column-level statistical profiling without writing code."
+summary: "An analytics platform concept for exploring uploaded datasets through automated, column-level statistical profiling and data-quality insights."
 year: "Jun 2026 — Present"
 status: "In progress"
 stack: ["Python", "Next.js 14", "FastAPI", "DuckDB", "React"]
 featured: false
-order: 2
+order: 3
 ---
 
-A full-stack analytics platform built with **Next.js 14**, **FastAPI**, and **DuckDB** focused on fast, accessible dataset exploration and data quality inspection.
+A data-focused project exploring how raw datasets can be made easier to inspect and understand through an accessible interface.
 
-**What's built & what's next:**
+**Current direction:**
 
-- Built a CSV ingestion pipeline and column-level statistics engine powered by DuckDB.
-- Created a React component library featuring type-conditional stat cards and null-severity indicators for visualizing data quality.
-- Architecting toward AI-driven natural language querying (direct OpenAI SDK, no LangChain) and real-time collaborative data editing as next milestones.
+- CSV ingestion and column-level statistical profiling.
+- Type-aware statistical summaries and data-quality indicators.
+- Exploring how AI-assisted querying could make dataset exploration more accessible.
+
+The project is being developed iteratively, with a focus on useful statistical summaries before adding more advanced interaction.
