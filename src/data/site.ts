@@ -9,7 +9,7 @@ export const site = {
   // ── Identity ────────────────────────────────────────────────
   name: 'Dhruv Tiwari',
   initials: 'DT',
-  role: 'Backend engineer & B.Tech CSE student',
+  role: 'Computer Science Undergraduate',
   location: 'Bhopal, M.P., India',
   email: 'dhruv.tiwarix29@gmail.com',
   availability: 'Open to internships & collaborations',
@@ -19,41 +19,42 @@ export const site = {
   // ── Hero ────────────────────────────────────────────────────
   hero: {
     headline: "Hi, I'm Dhruv Tiwari.",
-    headlineAccent: 'I architect systems from first principles.',
+    headlineAccent: 'Exploring technology. Understanding data. Building ideas.',
     intro:
-      'Computer Science undergraduate at SIRT, Bhopal focused on backend engineering, distributed systems, and financial infrastructure. I design scalable software and intelligent analytics platforms for complex workflows.',
+      'I’m a Computer Science undergraduate at SIRT, Bhopal, interested in Data Science, Machine Learning, Data Analytics, and Software Development. I enjoy understanding how things work, exploring unfamiliar concepts, and turning ideas into practical projects.',
   },
 
   // ── Hero "Currently" card ───────────────────────────────────
   currently: [
     { label: 'Studying', value: 'B.Tech CSE at SIRT, Bhopal (2024–2028)' },
-    { label: 'Building', value: 'ARCX & ARCX InsightX' },
-    { label: 'Focus', value: 'Backend, distributed systems & quant modeling' },
+    { label: 'Exploring', value: 'Data Science, Machine Learning & Analytics' },
+    { label: 'Building', value: 'ARCX & data-driven projects' },
+    { label: 'Focus', value: 'Python, Statistics, Data Analysis & Software Development' },
     { label: 'Based in', value: 'Bhopal, M.P., India' },
   ],
 
-  // ── Motivation ("Why I became an engineer") ─────────────────
+  // ── Motivation ──────────────────────────────────────────────
   motivation: {
     quote:
-      'Apply first-principles thinking to complex workflows until the system feels simple, reliable, and audit-ready.',
-    quoteNote: 'How I approach engineering',
+      'Curiosity gets me started. Understanding the problem keeps me going. Building something is how I learn.',
+    quoteNote: 'A principle I try to follow',
     paragraphs: [
-      'I study Computer Science Engineering at Sagar Institute of Research & Technology (SIRT), Bhopal, and focus on the layers people rarely see — backend services, database schemas, settlement logic, and distributed systems.',
-      'Most of my work starts from a hard domain problem. With ARCX, that meant modeling multilateral netting, NAV valuation, and idempotent PostgreSQL ledgers for cross-border financial infrastructure. With ARCX InsightX, it meant turning raw CSV uploads into automated, column-level statistical profiling with DuckDB and FastAPI.',
-      'Whether collaborating at Smart India Hackathon 2025 or architecting a project independently from concept to simulation, I care most about clear architecture, dependable data models, and finishing systems that hold up under real-world complexity.',
+      'My interest in computers began with the simple urge to understand how technology works. Over time, that curiosity grew into programming, databases, data analysis, and machine learning.',
+      'I learn best by moving between concepts and practical work: asking why a method works, experimenting with it, and seeing what I can build. My projects range from an early Python-and-MySQL UPI payment demo in school to more recent software and data-focused explorations.',
+      'I’m still exploring where I can make the strongest contribution across Data Science, Machine Learning, Analytics, and Software Development. I value clear thinking, honest experimentation, and steady progress more than collecting tools or titles.',
     ],
     principles: [
       {
-        title: 'First principles first',
-        body: 'Break complex payment, analytics, and workflow problems down to their invariants before choosing tools.',
+        title: 'Understand before using',
+        body: 'Learn the idea behind a tool or technique instead of treating it as a black box.',
       },
       {
-        title: 'Design for reliability',
-        body: 'Normalized schemas, UUID-based entities, idempotent transactions, and clear boundaries keep systems predictable.',
+        title: 'Learn by building',
+        body: 'Turn concepts into small experiments and practical projects to discover what works.',
       },
       {
-        title: 'Depth through building',
-        body: 'Go from concept and architecture diagrams to working simulations and full-stack implementations.',
+        title: 'Stay curious, stay rigorous',
+        body: 'Ask better questions, test assumptions, and be honest about what is built and what is still being explored.',
       },
     ],
   },
@@ -75,7 +76,7 @@ export const site = {
   contact: {
     headline: "Let's build something together.",
     blurb:
-      'Interested in backend engineering, distributed systems, or financial infrastructure? Open to internships, collaborations, and technical conversations.',
+      'Interested in data, machine learning, analytics, or software development? I’m open to internships, collaborations, and thoughtful technical conversations.',
     links: [
       {
         label: 'Email',
