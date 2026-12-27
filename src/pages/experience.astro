@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { experiences } from '../data/portfolio';
+---
+<Base title="Experience & Activities — Dhruv Tiwari" description="Internship project work, hackathons and technical collaboration.">
+  <main id="main">
+    <header class="page-hero"><div class="wrap">
+      <p class="eyebrow">Experience · 06</p>
+      <h1 class="page-hero__title">Working with ideas<br /><em>and people.</em></h1>
+      <p class="page-hero__lede">Internship project work, hackathon participation and technical collaboration — with a clear distinction between professional experience, team activities and personal projects.</p>
+    </div></header>
+    <div class="wrap page-content">
+      <ol class="page-timeline">
+        {experiences.map((item) => (
+          <li class="page-timeline__item">
+            <span class="page-timeline__period">{item.period}</span>
+            <div>
+              <p class="eyebrow">{item.kind}</p>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <ul>{item.contributions.map((contribution) => <li>{contribution}</li>)}</ul>
+              {item.link && <a class="info-card__link" href={item.link} target="_blank" rel="noopener noreferrer">{item.linkLabel} ↗</a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="page-note" style="margin-top:1.5rem">Exact internship dates and any formal role title should be added from the internship record before this page is used as a final employment-history document.</p>
+      <nav class="page-footer-nav" aria-label="More portfolio sections"><a href="/projects/">Projects →</a><a href="/certificates/">Certificates →</a></nav>
+    </div>
+  </main>
+  <Footer />
+</Base>
