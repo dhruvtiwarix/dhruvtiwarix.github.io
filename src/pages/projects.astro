@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection, render } from 'astro:content';
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = await Promise.all(entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+---
+<Base title="Projects — Dhruv Tiwari" description="Selected software, data and engineering projects by Dhruv Tiwari.">
+  <main id="main">
+    <header class="page-hero"><div class="wrap">
+      <p class="eyebrow">Selected work · 03</p>
+      <h1 class="page-hero__title">Ideas made<br /><em>concrete.</em></h1>
+      <p class="page-hero__lede">A closer look at the problems I chose to explore, what I built, the technologies involved and what each project taught me. Project status is stated explicitly.</p>
+    </div></header>
+    <div class="wrap page-content">
+      <div class="page-grid">
+        {projects.map(({ entry, Content }) => (
+          <article class="info-card">
+            <div class="info-card__meta"><span>{entry.data.year}</span><span>{entry.data.status}</span></div>
+            <h3>{entry.data.title}</h3>
+            <p>{entry.data.summary}</p>
+            <div class="page-tags">{entry.data.stack.map((tech) => <span class="tag">{tech}</span>)}</div>
+            <details class="chapter__details"><summary>Project details</summary><div class="chapter__body"><Content /></div></details>
+            <div class="page-links">
+              {entry.data.repo && <a href={entry.data.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a>}
+              {entry.data.live && <a href={entry.data.live} target="_blank" rel="noopener noreferrer">Live project ↗</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="page-note" style="margin-top:1.5rem">Project descriptions distinguish working implementations, ongoing development and school-level demonstrations. They do not imply production deployment unless a live link is provided.</p>
+      <nav class="page-footer-nav" aria-label="More portfolio sections"><a href="/journey/">Learning journey →</a><a href="/experience/">Experience →</a></nav>
+    </div>
+  </main>
+  <Footer />
+</Base>
