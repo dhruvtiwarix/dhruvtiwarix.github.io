@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection, render } from 'astro:content';
+import { learningTracks } from '../data/portfolio';
+const entries = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
+const chapters = await Promise.all(entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+---
+<Base title="Learning Journey — Dhruv Tiwari" description="A chronological record of education, projects and technical learning milestones.">
+  <main id="main">
+    <header class="page-hero"><div class="wrap">
+      <p class="eyebrow">Learning record · 02</p>
+      <h1 class="page-hero__title">Progress, not just<br /><em>checkpoints.</em></h1>
+      <p class="page-hero__lede">A chronological record of the experiences, projects and concepts that have shaped my technical development. Dates are shown only where I have a reasonable record of them.</p>
+    </div></header>
+    <div class="wrap page-content">
+      <section class="page-section">
+        <div class="page-section__head"><div><p class="eyebrow">Milestones</p><h2>The broader journey</h2></div><p>Education, early projects, team experiences and current work.</p></div>
+        <ol class="page-timeline">
+          {chapters.map(({ entry, Content }) => (
+            <li class="page-timeline__item">
+              <span class="page-timeline__period">{entry.data.period}</span>
+              <div>
+                <p class="eyebrow">{entry.data.context}</p>
+                <h3>{entry.data.title}</h3>
+                <p>{entry.data.summary}</p>
+                <div class="page-tags">{entry.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+                <details class="chapter__details"><summary>Read milestone details</summary><div class="chapter__body"><Content /></div></details>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="page-section">
+        <div class="page-section__head"><div><p class="eyebrow">Focused learning</p><h2>Topics studied over time</h2></div><p>Coursework and self-directed study, separated by subject and current status.</p></div>
+        <div class="page-grid">
+          {learningTracks.map((track) => (
+            <article class="info-card">
+              <div class="info-card__meta"><span>{track.period}</span><span>{track.status}</span></div>
+              <h3>{track.title}</h3><p>{track.description}</p>
+              <ul>{track.topics.map((topic) => <li>{topic}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        <p class="page-note" style="margin-top:1rem">The Data Analytics course completion date and provider have not yet been added. I’ll publish those details when I can verify them.</p>
+      </section>
+      <nav class="page-footer-nav" aria-label="More portfolio sections"><a href="/knowledge/">Knowledge & skills →</a><a href="/certificates/">Certificates →</a></nav>
+    </div>
+  </main>
+  <Footer />
+</Base>
