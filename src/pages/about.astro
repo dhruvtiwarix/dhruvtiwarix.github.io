@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { education } from '../data/portfolio';
+---
+<Base title="About — Dhruv Tiwari" description="Background, education and technical interests of Dhruv Tiwari, Computer Science undergraduate.">
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Profile · 01</p>
+        <h1 class="page-hero__title">A little context.<br /><em>A clear direction.</em></h1>
+        <p class="page-hero__lede">I’m a Computer Science undergraduate interested in understanding how technology works and using it to solve practical problems — especially where data, software and analytical thinking meet.</p>
+      </div>
+    </header>
+    <div class="wrap page-content">
+      <section class="page-section">
+        <div class="page-section__head"><div><p class="eyebrow">Background</p><h2>How I got here</h2></div></div>
+        <div class="page-grid">
+          <article class="info-card">
+            <div class="info-card__meta"><span>Starting point</span><span>School years</span></div>
+            <h3>Curiosity about computers</h3>
+            <p>My interest in technology began with wanting to understand how programs work. That curiosity developed into programming, databases and building small applications.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-card__meta"><span>First major project</span><span>Class 12</span></div>
+            <h3>E-Payment System</h3>
+            <p>I chose to build a UPI-inspired payment demo using Python and MySQL, with user login, bank-detail management, payment sending and transaction history. It was a school-level demonstration, not a live banking integration.</p>
+            <a class="info-card__link" href="/#projects">Explore the project ↗</a>
+          </article>
+        </div>
+      </section>
+      <section class="page-section">
+        <div class="page-section__head"><div><p class="eyebrow">Education</p><h2>Academic foundation</h2></div></div>
+        <div class="page-grid">
+          {education.map((item) => (
+            <article class="info-card">
+              <div class="info-card__meta"><span>{item.period}</span><span>Education</span></div>
+              <h3>{item.qualification}</h3>
+              <p><strong>{item.institution}</strong></p>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section class="page-section">
+        <div class="page-section__head"><div><p class="eyebrow">Direction</p><h2>What I’m working towards</h2></div></div>
+        <div class="page-note">My primary areas of interest are Data Science, Machine Learning and Data Analytics. Software development is the practical foundation I use to turn ideas into working systems. I’m still developing depth across these areas, so this portfolio distinguishes what I have built from what I am currently studying.</div>
+      </section>
+      <nav class="page-footer-nav" aria-label="More portfolio sections"><a href="/journey/">Learning journey →</a><a href="/projects/">Projects →</a></nav>
+    </div>
+  </main>
+  <Footer />
+</Base>

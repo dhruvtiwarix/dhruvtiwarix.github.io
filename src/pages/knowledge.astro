@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { knowledgeGroups } from '../data/portfolio';
+---
+<Base title="Knowledge & Skills — Dhruv Tiwari" description="Technical skills and learning areas, with context about how they have been used or studied.">
+  <main id="main">
+    <header class="page-hero"><div class="wrap">
+      <p class="eyebrow">Technical profile · 04</p>
+      <h1 class="page-hero__title">What I know.<br /><em>What I’m learning.</em></h1>
+      <p class="page-hero__lede">A structured view of my current technical knowledge. I include context and evidence instead of presenting every tool as an equal level of proficiency.</p>
+    </div></header>
+    <div class="wrap page-content">
+      <div class="page-grid">
+        {knowledgeGroups.map((group) => (
+          <article class="info-card">
+            <div class="info-card__meta"><span>{group.stage}</span><span>{String(group.items.length).padStart(2, '0')} topics</span></div>
+            <h3>{group.title}</h3>
+            <div class="page-tags">{group.items.map((item) => <span class="tag">{item}</span>)}</div>
+            <p>{group.evidence}</p>
+          </article>
+        ))}
+      </div>
+      <section class="page-section">
+        <div class="page-section__head"><div><p class="eyebrow">How to read this page</p><h2>Evidence over labels</h2></div></div>
+        <div class="page-note">“Used in projects” means the technology appears in a project I have worked on. “Currently studying” means I am still developing understanding. Neither label is a claim of expert-level proficiency. Project pages provide the implementation context.</div>
+      </section>
+      <nav class="page-footer-nav" aria-label="More portfolio sections"><a href="/projects/">See project evidence →</a><a href="/journey/">See learning timeline →</a></nav>
+    </div>
+  </main>
+  <Footer />
+</Base>
